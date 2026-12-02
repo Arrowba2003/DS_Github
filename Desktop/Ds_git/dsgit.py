@@ -34,7 +34,11 @@ livres = [
 
 def ajouter_livre():
 
-    id_livre = int(input("ID du livre : "))
+    try:
+        id_livre = int(input("ID du livre : "))
+    except ValueError:
+        print("ID invalide !")
+        return
 
     for livre in livres:
         if livre["id"] == id_livre:
@@ -44,8 +48,13 @@ def ajouter_livre():
     titre = input("Titre : ")
     auteur = input("Auteur : ")
     categorie = input("Categorie : ")
-    annee = int(input("Annee : "))
-    total = int(input("Nombre d'exemplaires : "))
+
+    try:
+        annee = int(input("Annee : "))
+        total = int(input("Nombre d'exemplaires : "))
+    except ValueError:
+        print("Valeur invalide !")
+        return
 
     if total < 0:
         print("Quantite invalide")
@@ -103,51 +112,4 @@ def rechercher():
             print("------------------------")
             print("ID :", livre["id"])
             print("Titre :", livre["titre"])
-            print("Auteur :", livre["auteur"])
-            print("Categorie :", livre["categorie"])
-            print("Annee :", livre["annee"])
-            print("Exemplaires :", livre["total"])
-
-            trouve = True
-
-    if trouve == False:
-        print("Aucun resultat trouve")
-
-
-# 5. QUITTER
-
-def quitter():
-
-    print("Au revoir !")
-
-
-# 6. MENU PRINCIPAL
-
-while True:
-
-    print("\n================================")
-    print("    BIBLIOTHEQUE INTELLIGENTE")
-    print("================================")
-
-    print("1. Ajouter un livre")
-    print("2. Afficher les livres")
-    print("3. Rechercher un livre")
-    print("0. Quitter")
-
-    choix = input("\nVotre choix : ")
-
-    if choix == "1":
-        ajouter_livre()
-
-    elif choix == "2":
-        afficher_livres()
-
-    elif choix == "3":
-        rechercher()
-
-    elif choix == "0":
-        quitter()
-        break
-
-    else:
-        print("Choix invalide")
+            print("Auteur :",

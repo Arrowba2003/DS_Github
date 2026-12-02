@@ -1,4 +1,4 @@
-BIBLIOTHEQUE DE FONCTIONS (MODULES DU CODE & RESPONSABLES)
+BIBLIOTHEQUE DE FONCTIONS
 
 A. Catalogue (ajouter_livre, afficher_livres) - Responsable : Baha
 
